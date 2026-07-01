@@ -1,14 +1,15 @@
 package ec.com.uce.app;
 
-import java.time.LocalDateTime;
+import java.math.BigDecimal;
 
-import ec.com.uce.application.service.FacturaService;
-import ec.com.uce.domain.model.Factura;
+import ec.com.uce.application.service.ProductoService;
+import ec.com.uce.domain.model.Producto;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
 
 public class Main {
+
     public static void main(String[] args) throws Exception {
         Quarkus.run(App.class, args);
     }
@@ -16,22 +17,17 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaService fs;
+        private ProductoService ps;
 
         @Override
         public int run(String... args) {
 
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Nombre hilo main:" + nombreHilo);
-            System.out.println("ID: "+Thread.currentThread().threadId());
+            Producto producto = new Producto();
+            producto.setNombre("Laptop");
+            producto.setPrecio(new BigDecimal("1200.50"));
+            producto.setStock(10);
 
-            Factura factura = new Factura();
-
-            factura.setNumero("1002");
-            factura.setRuc("1790001");
-            factura.setFecha(LocalDateTime.now());
-
-            this.fs.guardar(factura);
+            this.ps.ejecutarProceso(producto);
 
             return 0;
         }
