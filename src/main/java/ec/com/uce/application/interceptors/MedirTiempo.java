@@ -10,6 +10,6 @@ import jakarta.interceptor.InterceptorBinding;
 @InterceptorBinding
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
-public @interface TInterceptor {
+public @interface MedirTiempo {
 
 }

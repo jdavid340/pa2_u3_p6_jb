@@ -5,7 +5,7 @@ import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
 @Interceptor
-@TInterceptor
+@MedirTiempo
 public class TiempoInterceptor {
 
     @AroundInvoke

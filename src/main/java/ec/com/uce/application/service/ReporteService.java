@@ -1,6 +1,6 @@
 package ec.com.uce.application.service;
 
-import ec.com.uce.application.interceptors.TInterceptor;
+import ec.com.uce.application.interceptors.MedirTiempo;
 import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infrastructure.repository.ReporteRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -14,7 +14,7 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl rr;
 
-    @TInterceptor
+    @MedirTiempo
     public void guardar(Reporte reporte) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre hilo guardar ReporteService:" + nombreHilo);
