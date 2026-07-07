@@ -1,8 +1,10 @@
 package ec.com.uce.application.service;
 
 import java.time.LocalDateTime;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import ec.com.uce.application.interceptors.MedirTiempo;
 import ec.com.uce.domain.model.Factura;
@@ -21,10 +23,10 @@ public class FacturaServiceParalelo {
     private FacturaRepositoryImpl fr;
 
     @Inject
-    private ReporteService rs;
-
+    private ReporteServiceTarea rstarea;
     @Inject
-    private MailService ms;
+    private MailServiceTarea mstarea;
+
 
     @MedirTiempo
     public void guardar(Factura factura) {
@@ -43,8 +45,10 @@ public class FacturaServiceParalelo {
         reporte.setTipo("PDF");
         reporte.setFechaGeneracion(LocalDateTime.now());
         reporte.setEstado("Generado");
-        ReporteServiceTarea rTarea = new ReporteServiceTarea(reporte,rs);
-        executorService.submit(rTarea);
+       // ReporteServiceTarea rTarea = new ReporteServiceTarea(reporte);
+        
+       this.rstarea.setReporte(reporte);
+       Future<?> futureReporte = executorService.submit(rstarea);
 
         Mail mail = new Mail();
         mail.setDestinatario("david@correo.com");
@@ -52,19 +56,23 @@ public class FacturaServiceParalelo {
         mail.setAsunto("Factura Electrónica");
         mail.setMensaje("Se adjunta su factura electrónica.");
         mail.setFechaEnvio(LocalDateTime.now());
+        this.mstarea.setMail(mail);
 
-        MailServiceTarea mTarea = new MailServiceTarea(mail,ms);
-        executorService.submit(mTarea);
+       // MailServiceTarea mTarea = new MailServiceTarea(mail);
+        Future<?> futureMail = executorService.submit(mstarea);
 
-     
-
-        executorService.shutdown();
         try {
-            Thread.sleep(1000);
+            futureReporte.get();
+            futureMail.get();
         } catch (InterruptedException e) {
-            // TODO Auto-generated catch block
+            Thread.currentThread().interrupt();
+            e.printStackTrace();
+        } catch (ExecutionException e) {
             e.printStackTrace();
         }
+
+        executorService.shutdown();
+
     }
 
 }

@@ -2,7 +2,7 @@ package ec.com.uce.app;
 
 import java.time.LocalDateTime;
 
-import ec.com.uce.application.service.FacturaServiceParalelo;
+import ec.com.uce.application.service.FacturaServiceCompletableFuture;
 import ec.com.uce.domain.model.Factura;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -16,7 +16,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaServiceParalelo fsp;
+        private FacturaServiceCompletableFuture fsp;
 
         @Override
         public int run(String... args) {
