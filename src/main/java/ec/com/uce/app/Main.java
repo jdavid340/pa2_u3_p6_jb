@@ -1,9 +1,11 @@
 package ec.com.uce.app;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.com.uce.application.service.FacturaServiceCompletableFuture;
-import ec.com.uce.domain.model.Factura;
+import ec.com.uce.application.service.ReporteService;
+import ec.com.uce.domain.model.Reporte;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import jakarta.inject.Inject;
@@ -16,22 +18,25 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaServiceCompletableFuture fsp;
+        private ReporteService rs;
 
         @Override
         public int run(String... args) {
 
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("Nombre hilo main:" + nombreHilo);
-            System.out.println("ID: "+Thread.currentThread().threadId());
+            List<Reporte> lista = new ArrayList<>();
 
-            Factura factura = new Factura();
+            for (int i = 1; i <= 10; i++) {
+                Reporte reporte = new Reporte();
+                reporte.setNombre("Reporte " + i);
+                reporte.setDescripcion("Descripción " + i);
+                reporte.setTipo("PDF");
+                reporte.setFechaGeneracion(LocalDateTime.now());
+                reporte.setEstado("GENERADO");
 
-            factura.setNumero("10005");
-            factura.setRuc("1790001");
-            factura.setFecha(LocalDateTime.now());
+                lista.add(reporte);
+            }
 
-            this.fsp.guardar(factura);
+            rs.guardarListaReporte(lista);
 
             return 0;
         }
