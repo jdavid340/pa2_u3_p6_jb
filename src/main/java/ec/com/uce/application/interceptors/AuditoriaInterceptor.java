@@ -35,6 +35,7 @@ public class AuditoriaInterceptor {
         a1.setTiempoEjecucion(tiempoFinal);
 
         as.crear(a1);
+        System.out.println("Tiempo: " +tiempoFinal+" ms");
         System.out.println("Fin auditoria");
         return context;
     }
