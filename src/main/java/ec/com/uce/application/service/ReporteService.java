@@ -22,11 +22,11 @@ public class ReporteService {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre hilo guardar ReporteService:" + nombreHilo);
         System.out.println("ID: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException ex) {
-            System.getLogger(ReporteService.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        // try {
+        //     Thread.sleep(2000);
+        // } catch (InterruptedException ex) {
+        //     System.getLogger(ReporteService.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        // }
         this.rr.persist(reporte);
     }
 
@@ -39,6 +39,12 @@ public class ReporteService {
         for (Reporte reporte : lista) {
             guardar(reporte);
         }
+
+    }
+    @Auditar
+    public void guardarListaReporteParalelo(List<Reporte> lista) {
+        lista.parallelStream()
+            .forEach(reporte-> this.guardar(reporte));
 
     }
 }
