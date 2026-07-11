@@ -24,4 +24,9 @@ public class CarroService {
             this.cr.persist(carro);
         }
     }
+
+    @Auditar
+    public void crearListaCarroParalelo(List<Carro> carros) {
+        carros.parallelStream().forEach(carro -> this.crearCarro(carro));
+    }
 }
